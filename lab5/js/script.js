@@ -124,7 +124,7 @@ function initFormSubmit(validationContext) {
         serverErrorMsg.hidden = true;
 
         try {
-            const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+            const response = await fetch('http://localhost:8000/contacts', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json;charset=utf-8'
@@ -167,21 +167,23 @@ async function fetchDynamicProjectsData() {
     table.hidden = true;
 
     try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=3');
+        const response = await fetch('http://localhost:8000/projects');
 
         if (!response.ok) {
             throw new Error(`HTTP ошибка! статус: ${response.status}`);
         }
 
         const data = await response.json();
+        const projects = data.data || data;
 
         tableBody.innerHTML = '';
-        data.forEach(item => {
+        projects.forEach(item => {
             const tr = document.createElement('tr');
             tr.className = 'projects-table__row';
             tr.innerHTML = `
                 <td class="projects-table__cell projects-table__cell--left">${item.id}</td>
-                <td class="projects-table__cell projects-table__cell--left">${item.title}</td>
+                <td class="projects-table__cell projects-table__cell--center">${item.title}</td>
+                <td class="projects-table__cell projects-table__cell--center">${item.year}</td>
                 <td class="projects-table__cell projects-table__cell--right">${new Date().toLocaleTimeString('ru-RU')}</td>
             `;
             tableBody.appendChild(tr);
