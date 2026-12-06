@@ -11,6 +11,7 @@ $color-bg-card-alt:    #fdf9f5;
 $color-bg-dark:        #1a1a1a;
 $color-bg-row-hover:   #fdf2e5;
 $color-bg-success:     #ecfdf5;
+$color-bg-error:       #fef2f2;
 
 // Текст
 $color-text:           #1a1a1a;
@@ -41,6 +42,8 @@ $color-footer-link-line: rgba(165, 180, 252, 0.35);
 $color-input-bg:     #ffffff;
 $color-input-border: #d4c4b0;
 $color-success-text: #065f46;
+$color-error:        #dc2626;
+$color-error-text:   #991b1b;
 
 // Радиусы
 $radius-sm: 8px;
@@ -394,11 +397,6 @@ p {
     display: flex;
     flex-direction: column;
     gap: 6px;
-
-    &--checkbox {
-      flex-direction: row;
-      align-items: center;
-    }
   }
 
   &__label {
@@ -477,8 +475,43 @@ p {
     color: $color-success-text;
     font-weight: 500;
   }
+
+  &__error {
+    color: $color-error;
+    font-size: 13px;
+    margin-top: 4px;
+    display: none;
+    font-weight: 500;
+
+    &--visible {
+      display: block;
+    }
+  }
+
+  &__input--invalid,
+  &__textarea--invalid,
+  &__select--invalid {
+    border-color: $color-error;
+    background-color: $color-bg-error;
+  }
+
+  &__error-server {
+    padding: 14px 18px;
+    border-radius: $radius-sm;
+    background-color: $color-bg-error;
+    border: 1px solid $color-error;
+    color: $color-error-text;
+    font-weight: 500;
+    margin-top: $gap-sm;
+  }
+
+  &__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 
+}
 
 // Футер
 .footer {
