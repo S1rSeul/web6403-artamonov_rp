@@ -1,0 +1,22 @@
+{
+  "/projects": {
+    "get": {
+      "data": [
+        { "id": 1, "title": "Сайт-портфолио", "status": "В разработке", "year": "2026" },
+        { "id": 2, "title": "FloWe Backend", "status": "В разработке", "year": "2026" },
+        { "id": 3, "title": "Comment-Post Service", "status": "Завершен", "year": "2026" },
+        { "id": 4, "title": "MET ETL", "status": "Завершен", "year": "2026" },
+        { "id": 5, "title": "WearMe Backend", "status": "Завершен", "year": "2025" }
+      ]
+    }
+  },
+  "/contacts": {
+    "post": {
+      "data": {
+        "success": true,
+        "message": "Заявка успешно принята мок-сервером!",
+        "received_at": "2026-11-22T10:00:00Z"
+      }
+    }
+  }
+}
