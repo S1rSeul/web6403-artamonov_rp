@@ -511,6 +511,22 @@ p {
   }
 }
 
+// Статусы для динамической таблицы
+.status-message {
+  padding: 16px;
+  background: $color-bg-card-alt;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-sm;
+  text-align: center;
+  color: $color-text-muted;
+  margin-top: $gap-md;
+  font-weight: 500;
+
+  &--error {
+    color: $color-error;
+    background: $color-bg-error;
+    border-color: $color-error;
+  }
 }
 
 // Футер

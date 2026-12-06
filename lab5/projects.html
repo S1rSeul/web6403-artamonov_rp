@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мои проекты</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
@@ -211,6 +212,26 @@
                 <p class="card__text">Первое знакомство с C++. Лабораторные работы в рамках курса ОП.</p>
             </article>
         </div>
+    </section>
+
+    <section class="section" id="dynamic-data-section">
+        <h2 class="section__title">Последние активности с сервера</h2>
+        <p>Эти данные загружаются асинхронно. Обновление происходит каждые 5 минут.</p>
+
+        <div class="status-message" id="loading-status">Загрузка данных...</div>
+        <div class="status-message status-message--error" id="error-status" hidden>Ошибка загрузки данных.</div>
+
+        <table class="projects-table" id="dynamic-table" hidden>
+            <thead>
+            <tr>
+                <th class="projects-table__head projects-table__head--left">ID</th>
+                <th class="projects-table__head projects-table__head--left">Заголовок</th>
+                <th class="projects-table__head projects-table__head--right">Дата обновления</th>
+            </tr>
+            </thead>
+            <tbody id="dynamic-table-body">
+            </tbody>
+        </table>
     </section>
 </main>
 

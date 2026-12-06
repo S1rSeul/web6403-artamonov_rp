@@ -153,10 +153,48 @@ function initFormSubmit(validationContext) {
     });
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initContactForm);
-} else {
-    initContactForm();
+// Асинхронное получение данных
+async function fetchDynamicProjectsData() {
+    const table = document.getElementById('dynamic-table');
+    const tableBody = document.getElementById('dynamic-table-body');
+    const loadingStatus = document.getElementById('loading-status');
+    const errorStatus = document.getElementById('error-status');
+
+    if (!table) return;
+
+    loadingStatus.hidden = false;
+    errorStatus.hidden = true;
+    table.hidden = true;
+
+    try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=3');
+
+        if (!response.ok) {
+            throw new Error(`HTTP ошибка! статус: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        tableBody.innerHTML = '';
+        data.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.className = 'projects-table__row';
+            tr.innerHTML = `
+                <td class="projects-table__cell projects-table__cell--left">${item.id}</td>
+                <td class="projects-table__cell projects-table__cell--left">${item.title}</td>
+                <td class="projects-table__cell projects-table__cell--right">${new Date().toLocaleTimeString('ru-RU')}</td>
+            `;
+            tableBody.appendChild(tr);
+        });
+
+        loadingStatus.hidden = true;
+        table.hidden = false;
+
+    } catch (error) {
+        console.error('Ошибка при загрузке данных:', error);
+        loadingStatus.hidden = true;
+        errorStatus.hidden = false;
+    }
 }
 
 // Инициализация
@@ -164,5 +202,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const validationContext = initFormValidation();
     if (validationContext) {
         initFormSubmit(validationContext);
+    }
+
+    if (document.getElementById('dynamic-data-section')) {
+        fetchDynamicProjectsData();
+
+        // const FIVE_MINUTES = 5 * 60 * 1000;
+        const TEN_SECONDS = 10000;
+        // setInterval(fetchDynamicProjectsData, FIVE_MINUTES);
+        setInterval(fetchDynamicProjectsData, TEN_SECONDS);
     }
 });

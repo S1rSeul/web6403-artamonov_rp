@@ -319,10 +319,6 @@ p {
   flex-direction: column;
   gap: 6px;
 }
-.form__group--checkbox {
-  flex-direction: row;
-  align-items: center;
-}
 .form__label {
   font-weight: 600;
   color: #1a1a1a;
@@ -389,6 +385,49 @@ p {
   border: 1px solid #10b981;
   color: #065f46;
   font-weight: 500;
+}
+.form__error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 4px;
+  display: none;
+  font-weight: 500;
+}
+.form__error--visible {
+  display: block;
+}
+.form__input--invalid, .form__textarea--invalid, .form__select--invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+.form__error-server {
+  padding: 14px 18px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  border: 1px solid #dc2626;
+  color: #991b1b;
+  font-weight: 500;
+  margin-top: 16px;
+}
+.form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-message {
+  padding: 16px;
+  background: #fdf9f5;
+  border: 1px solid #e4d3bd;
+  border-radius: 8px;
+  text-align: center;
+  color: #555555;
+  margin-top: 24px;
+  font-weight: 500;
+}
+.status-message--error {
+  color: #dc2626;
+  background: #fef2f2;
+  border-color: #dc2626;
 }
 
 .footer {
